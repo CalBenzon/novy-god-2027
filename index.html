@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>С Новым 2027 годом, мама и папа!</title>
+  <meta name="claude:search" content="Новогодняя открытка-сайт от сына родителям в стиле советских открыток. Вскрываешь конверт «Почта СССР», отрываешь листки календаря, читаешь письмо на машинке, листаешь альбом, наряжаешь ёлку советскими игрушками и включаешь ламповый телевизор с курантами и салютом. Ретро-плакатная графика, патефон, снег.">
+  <meta name="description" content="Новогодняя открытка для мамы и папы — в стиле советских открыток.">
+  <meta name="theme-color" content="#C8322A">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Маме и папе — новогоднее письмо">
+  <meta property="og:description" content="Вскройте конверт: внутри открытка, письмо, ёлка и куранты.">
+  <meta property="og:image" content="assets/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/Oswald-700-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/BadScript-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="is-locked">
+  <a class="skip" href="#cover">К открытке</a>
+
+  <!-- Общие SVG-фильтры: «линогравюрный» край и бумажное зерно -->
+  <svg class="defs" aria-hidden="true" focusable="false" width="0" height="0">
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="halftone" color-interpolation-filters="sRGB">
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncR type="gamma" exponent="1.15"/><feFuncG type="gamma" exponent="1.15"/><feFuncB type="gamma" exponent="1.15"/></feComponentTransfer>
+    </filter>
+  </svg>
+
+  <canvas id="snow" class="snow" aria-hidden="true"></canvas>
+  <canvas id="fireworks" class="fireworks" aria-hidden="true"></canvas>
+
+  <!-- ============ ВСТУПЛЕНИЕ: КОНВЕРТ ============ -->
+  <section id="intro" class="intro" aria-labelledby="intro-title">
+    <h1 id="intro-title" class="visually-hidden">Вам письмо</h1>
+    <p class="intro__kicker">Вам письмо!</p>
+
+    <div class="envelope" id="envelope">
+      <div class="envelope__strip" aria-hidden="true"><span>✂ ✂ ✂</span></div>
+      <div class="envelope__card" aria-hidden="true">
+        <div class="mini-card">
+          <span class="mini-card__script">С Новым годом!</span>
+          <span class="mini-card__year">2027</span>
+        </div>
+      </div>
+      <div class="envelope__body">
+        <div class="envelope__art" aria-hidden="true">
+          <svg viewBox="0 0 120 120" class="envelope__pic">
+            <rect width="120" height="120" fill="#1C2F4A"/>
+            <g class="js-mini-city"></g>
+            <path class="js-mini-fir" fill="#24463A"/>
+            <polygon points="60,6 63,15 72,15 65,20 68,29 60,24 52,29 55,20 48,15 57,15" fill="#C8322A"/>
+          </svg>
+          <span class="envelope__art-caption">С Новым годом!</span>
+        </div>
+        <div class="envelope__address">
+          <div class="addr-line"><span class="addr-label">Куда</span><span class="addr-hand">в Новый 2027 год</span></div>
+          <div class="addr-line"><span class="addr-label">&nbsp;</span><span class="addr-hand">прямо в сердце</span></div>
+          <div class="addr-line"><span class="addr-label">Кому</span><span class="addr-hand js-to">Маме и папе</span></div>
+          <div class="addr-from"><span class="addr-label">От кого</span><span class="addr-hand addr-hand--small js-from">от сына</span></div>
+        </div>
+        <div class="envelope__stamp" aria-hidden="true">
+          <svg viewBox="0 0 84 104" class="stamp">
+            <defs>
+              <mask id="perf">
+                <rect width="84" height="104" fill="#fff"/>
+                <g class="js-perf" fill="#000"></g>
+              </mask>
+            </defs>
+            <rect width="84" height="104" fill="#F7EFDD" mask="url(#perf)"/>
+            <rect x="7" y="7" width="70" height="90" fill="#C8322A"/>
+            <path class="js-stamp-fir" fill="#F7EFDD"/>
+            <polygon points="42,14 44.6,21.5 52.5,21.5 46,26 48.5,33.5 42,29 35.5,33.5 38,26 31.5,21.5 39.4,21.5" fill="#D4A63A"/>
+            <text x="42" y="88" text-anchor="middle" class="stamp__txt">ПОЧТА 2026</text>
+            <text x="68" y="20" text-anchor="end" class="stamp__val">6к</text>
+          </svg>
+          <svg viewBox="0 0 120 120" class="postmark">
+            <defs><path id="pm-arc" d="M60,60 m-40,0 a40,40 0 1,1 80,0 a40,40 0 1,1 -80,0"/></defs>
+            <circle cx="60" cy="60" r="48" fill="none" stroke="currentColor" stroke-width="2.4"/>
+            <circle cx="60" cy="60" r="30" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <text class="postmark__ring"><textPath href="#pm-arc" class="js-pm-city">МОСКВА · ПОЧТАМТ · МОСКВА ·</textPath></text>
+            <text x="60" y="57" text-anchor="middle" class="postmark__date">31.12.26</text>
+            <text x="60" y="72" text-anchor="middle" class="postmark__date postmark__date--small">23–59</text>
+          </svg>
+        </div>
+        <div class="envelope__index" aria-label="Индекс: 01 01 27">
+          <svg viewBox="0 0 150 40" class="js-index" aria-hidden="true"></svg>
+          <span class="envelope__index-note">Индекс места назначения</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="intro__actions">
+      <button class="btn btn--red btn--big" id="open-sound" type="button">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z" fill="currentColor"/></svg>
+        Вскрыть конверт
+      </button>
+      <button class="btn btn--link" id="open-quiet" type="button">открыть без звука</button>
+    </div>
+    <p class="intro__hint">Лучше смотреть со звуком — внутри играет патефон</p>
+  </section>
+
+  <!-- ============ ГИРЛЯНДА-НАВИГАЦИЯ ============ -->
+  <nav class="garland" aria-label="Главы открытки" hidden>
+    <svg class="garland__wire" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,6 Q71,34 143,10 T286,10 T429,10 T571,10 T714,10 T857,10 T1000,6" fill="none" stroke="#2B2622" stroke-width="2"/>
+    </svg>
+    <ol class="garland__list"></ol>
+  </nav>
+
+  <main id="main" aria-hidden="true">
+
+    <!-- ===== ОТКРЫТКА (обложка) ===== -->
+    <section id="cover" class="cover paper" data-chapter="Открытка" aria-labelledby="cover-title">
+      <div class="poster">
+        <div class="poster__left">
+          <div class="tear-sheet" aria-hidden="true">
+            <span class="tear-sheet__month">Декабрь</span>
+            <span class="tear-sheet__day">31</span>
+            <span class="tear-sheet__wd">Четверг</span>
+          </div>
+          <p class="poster__slogan" id="cover-title">С наступающим<br>Новым годом!</p>
+        </div>
+        <div class="poster__right" aria-hidden="true">
+          <svg viewBox="0 0 400 480" class="poster__art">
+            <rect width="400" height="480" fill="#22201D"/>
+            <g class="js-city"></g>
+            <g class="js-swirls"></g>
+            <path class="js-cover-fir" fill="#2E3A33" stroke="#F2E6CC" stroke-width="1.2"/>
+            <g class="js-cover-garland"></g>
+            <polygon class="cover-star" points="200,26 207,46 228,46 211,58 217,78 200,66 183,78 189,58 172,46 193,46" fill="#C8322A"/>
+          </svg>
+        </div>
+        <h2 class="poster__greeting"><span class="js-parents">Мама и папа</span>, дорогие!</h2>
+      </div>
+      <a class="scroll-cue" href="#calendar">
+        <span>Листайте вниз</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v14m0 0-6-6m6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </section>
+
+    <!-- ===== ГЛАВА I: ОТРЫВНОЙ КАЛЕНДАРЬ ===== -->
+    <section id="calendar" class="chapter chapter--wall" data-chapter="Наш год" aria-labelledby="cal-title">
+      <header class="chapter__head reveal">
+        <span class="chapter__num">Глава I</span>
+        <h2 id="cal-title" class="chapter__title">Как прошёл наш 2026-й</h2>
+        <p class="chapter__lead">Отрывайте листки календаря — на каждом наше воспоминание. Смахните листок в сторону или нажмите кнопку.</p>
+      </header>
+
+      <div class="calendar reveal">
+        <div class="calendar__board">
+          <div class="calendar__clip" aria-hidden="true"><i></i><i></i></div>
+          <div class="calendar__brand" aria-hidden="true">Календарь · 2026</div>
+          <div class="calendar__stack" id="cal-stack" aria-live="polite"></div>
+        </div>
+        <div class="calendar__controls">
+          <button class="btn btn--red" id="cal-tear" type="button">Оторвать листок</button>
+          <button class="btn btn--ghost" id="cal-flip" type="button" aria-pressed="false">Что на обороте?</button>
+          <button class="btn btn--link" id="cal-reset" type="button" hidden>Вернуть листки</button>
+          <p class="calendar__count" id="cal-count"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ГЛАВА II: ПИСЬМО ===== -->
+    <section id="letter" class="chapter chapter--night" data-chapter="Письмо" aria-labelledby="letter-title">
+      <header class="chapter__head chapter__head--light reveal">
+        <span class="chapter__num">Глава II</span>
+        <h2 id="letter-title" class="chapter__title">Письмо</h2>
+      </header>
+      <article class="letter reveal">
+        <div class="letter__holes" aria-hidden="true"><i></i><i></i></div>
+        <h3 class="letter__title js-letter-title"></h3>
+        <div class="letter__sr visually-hidden js-letter-sr"></div>
+        <div class="letter__typed" aria-hidden="true"><span class="letter__ghost js-ghost"></span><span class="letter__live"><span class="js-typed"></span><span class="caret"></span></span></div>
+        <footer class="letter__sign">
+          <span class="js-letter-sign"></span>
+          <span class="letter__name js-son"></span>
+        </footer>
+        <div class="rubber-stamp" aria-hidden="true">Лично<br>в руки</div>
+        <button class="btn btn--link letter__skip" id="letter-skip" type="button">Показать письмо целиком</button>
+      </article>
+    </section>
+
+    <!-- ===== ГЛАВА III: АЛЬБОМ ===== -->
+    <section id="album" class="chapter chapter--album" data-chapter="Альбом" aria-labelledby="album-title">
+      <header class="chapter__head chapter__head--light reveal">
+        <span class="chapter__num">Глава III</span>
+        <h2 id="album-title" class="chapter__title chapter__title--gold">Семейный альбом</h2>
+        <p class="chapter__lead">Нажмите на фотографию, чтобы рассмотреть поближе.</p>
+      </header>
+      <ul class="album" id="album-grid"></ul>
+    </section>
+
+    <!-- ===== ГЛАВА IV: СПАСИБО ===== -->
+    <section id="thanks" class="chapter chapter--poster" data-chapter="Спасибо" aria-labelledby="thanks-title">
+      <div class="thanks">
+        <span class="chapter__num chapter__num--light reveal">Глава IV</span>
+        <h2 id="thanks-title" class="thanks__title reveal">Спасибо<br>вам</h2>
+        <svg class="thanks__star" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,2 61,37 98,37 68,59 79,95 50,73 21,95 32,59 2,37 39,37" fill="#F2E6CC"/></svg>
+        <ol class="thanks__list" id="thanks-list"></ol>
+      </div>
+    </section>
+
+    <!-- ===== ГЛАВА V: ЁЛКА ===== -->
+    <section id="tree" class="chapter chapter--room" data-chapter="Ёлка" aria-labelledby="tree-title">
+      <header class="chapter__head chapter__head--light reveal">
+        <span class="chapter__num">Глава V</span>
+        <h2 id="tree-title" class="chapter__title">Нарядим ёлку!</h2>
+        <p class="chapter__lead">Перетащите игрушки на ёлку — или просто нажмите на игрушку, она сама найдёт ветку. Звезду — на макушку!</p>
+      </header>
+
+      <div class="room">
+        <div class="room__window" aria-hidden="true">
+          <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="#1C2F4A"/><g class="js-room-city"></g></svg>
+          <span class="room__frame"></span>
+        </div>
+        <div class="room__tree">
+          <svg viewBox="0 0 400 520" class="tree" id="tree-svg" role="img" aria-label="Ёлка">
+            <defs>
+              <radialGradient id="glow"><stop offset="0" stop-color="#FFE9A8" stop-opacity=".95"/><stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/></radialGradient>
+            </defs>
+            <rect x="185" y="455" width="30" height="40" fill="#5B3A22"/>
+            <path class="js-tree-fir tree__fir" fill="#24463A"/>
+            <path class="js-tree-fir-hi" fill="#3E6E59" opacity=".55"/>
+            <g class="js-tree-snow" fill="#F7EFDD" opacity=".7"></g>
+            <g class="js-lights tree__lights"></g>
+            <g class="js-hung"></g>
+            <g class="tree__star-slot js-star-slot" opacity=".35">
+              <polygon points="200,6 209,32 236,32 214,48 222,74 200,58 178,74 186,48 164,32 191,32" fill="none" stroke="#D4A63A" stroke-width="2" stroke-dasharray="4 4"/>
+            </g>
+          </svg>
+          <button class="gift" id="gift" type="button" hidden aria-label="Открыть подарок под ёлкой">
+            <svg viewBox="0 0 120 110" aria-hidden="true">
+              <g class="gift__lid"><rect x="6" y="30" width="108" height="22" rx="2" fill="#C8322A"/><rect x="53" y="30" width="14" height="22" fill="#D4A63A"/>
+                <path d="M60 30c-10-22-34-18-26-4 4 6 18 5 26 4zm0 0c10-22 34-18 26-4-4 6-18 5-26 4z" fill="#D4A63A"/></g>
+              <rect x="14" y="52" width="92" height="56" fill="#A82820"/><rect x="53" y="52" width="14" height="56" fill="#D4A63A"/>
+            </svg>
+          </button>
+        </div>
+        <div class="toybox">
+          <p class="toybox__label">Ёлочные игрушки · <span id="tree-count">0 из 11</span></p>
+          <ul class="toybox__grid" id="toybox"></ul>
+          <button class="btn btn--gold" id="tree-light" type="button" disabled>Ёлочка, гори!</button>
+        </div>
+      </div>
+      <div class="gift-card" id="gift-card" hidden role="status">
+        <h3 class="gift-card__title js-gift-title"></h3>
+        <p class="gift-card__text js-gift-text"></p>
+      </div>
+    </section>
+
+    <!-- ===== ГЛАВА VI: ТЕЛЕВИЗОР ===== -->
+    <section id="tv" class="chapter chapter--tv" data-chapter="Куранты" aria-labelledby="tv-title">
+      <header class="chapter__head chapter__head--light reveal">
+        <span class="chapter__num">Глава VI</span>
+        <h2 id="tv-title" class="chapter__title">Новогодний огонёк</h2>
+        <p class="chapter__lead">Включите телевизор. На первом канале — куранты.</p>
+      </header>
+
+      <div class="tvset reveal">
+        <div class="tvset__cabinet">
+          <div class="tvset__screen" id="tv-screen">
+            <div class="screen__off" aria-hidden="true"></div>
+            <div class="screen__ch screen__ch--1" data-ch="1" hidden>
+              <svg viewBox="0 0 320 240" class="kremlin" aria-hidden="true">
+                <rect width="320" height="240" fill="#0F1A24"/>
+                <g class="js-tv-stars" fill="#E9F2F7"></g>
+                <g fill="#3B4A55">
+                  <rect x="0" y="190" width="320" height="50"/>
+                  <path d="M0 190h40v-10h8v10h12v-10h8v10h20v-10h8v10H200v-10h8v10h12v-10h8v10h20v-10h8v10h64v50H0z"/>
+                </g>
+                <g fill="#56676F">
+                  <rect x="128" y="120" width="64" height="80"/>
+                  <rect x="134" y="80" width="52" height="42"/>
+                  <path d="M138 80 L160 36 L182 80z"/>
+                  <rect x="157" y="22" width="6" height="16"/>
+                </g>
+                <polygon class="kremlin__star" points="160,4 163.5,14 174,14 165.5,20 168.5,30 160,24 151.5,30 154.5,20 146,14 156.5,14" fill="#E2463C"/>
+                <circle cx="160" cy="101" r="17" fill="#E7E2D2" stroke="#2A3238" stroke-width="2"/>
+                <g stroke="#2A3238" stroke-width="1.2">
+                  <line x1="160" y1="86" x2="160" y2="89"/><line x1="160" y1="113" x2="160" y2="116"/><line x1="145" y1="101" x2="148" y2="101"/><line x1="172" y1="101" x2="175" y2="101"/>
+                </g>
+                <line class="hand hand--h" x1="160" y1="101" x2="160" y2="91" stroke="#111" stroke-width="2.6" stroke-linecap="round"/>
+                <line class="hand hand--m" x1="160" y1="101" x2="160" y2="87" stroke="#111" stroke-width="1.6" stroke-linecap="round"/>
+                <g fill="#FFE7A0" opacity=".85"><rect x="140" y="140" width="8" height="14"/><rect x="172" y="140" width="8" height="14"/><rect x="156" y="160" width="8" height="14"/></g>
+              </svg>
+              <div class="chimes-count" id="chimes-count" aria-live="assertive"></div>
+              <div class="screen__hny" id="screen-hny" hidden>С Новым<br>годом!</div>
+            </div>
+            <div class="screen__ch screen__ch--2" data-ch="2" hidden>
+              <div class="tv-address" id="tv-address"></div>
+            </div>
+            <div class="screen__ch screen__ch--3" data-ch="3" hidden>
+              <div class="tv-show" id="tv-show"></div>
+              <span class="tv-show__title">Голубой огонёк</span>
+            </div>
+            <canvas class="screen__static" id="tv-static" width="160" height="120" aria-hidden="true"></canvas>
+            <div class="screen__glass" aria-hidden="true"></div>
+          </div>
+          <div class="tvset__panel">
+            <span class="tvset__brand">ОГОНЁК</span>
+            <button class="knob" id="tv-knob" type="button" aria-label="Переключить канал"><i></i></button>
+            <div class="tvset__channels" role="group" aria-label="Каналы">
+              <button class="ch-btn" type="button" data-go="1" aria-pressed="false">1</button>
+              <button class="ch-btn" type="button" data-go="2" aria-pressed="false">2</button>
+              <button class="ch-btn" type="button" data-go="3" aria-pressed="false">3</button>
+            </div>
+            <button class="power" id="tv-power" type="button" aria-pressed="false" aria-label="Включить телевизор"><span></span></button>
+            <div class="tvset__grill" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="tvset__legs" aria-hidden="true"><i></i><i></i></div>
+        <div class="tvset__actions">
+          <button class="btn btn--red btn--big" id="tv-on" type="button">Включить телевизор</button>
+          <button class="btn btn--gold btn--big" id="chimes-start" type="button" hidden>Бить курантам!</button>
+        </div>
+      </div>
+
+      <div class="finale" id="finale" hidden>
+        <p class="finale__script">С Новым годом!</p>
+        <p class="finale__year">2027</p>
+        <p class="finale__toast js-toast"></p>
+        <svg class="glasses" viewBox="0 0 160 120" aria-hidden="true">
+          <g class="glass glass--l"><path d="M40 10h30l-4 40a11 11 0 0 1-22 0z" fill="#F7EFDD" opacity=".9"/><path d="M44 22h22l-3 28a8 8 0 0 1-16 0z" fill="#D4A63A"/><rect x="53" y="60" width="4" height="40" fill="#F7EFDD"/><rect x="42" y="98" width="26" height="4" rx="2" fill="#F7EFDD"/></g>
+          <g class="glass glass--r"><path d="M90 10h30l-4 40a11 11 0 0 1-22 0z" fill="#F7EFDD" opacity=".9"/><path d="M94 22h22l-3 28a8 8 0 0 1-16 0z" fill="#D4A63A"/><rect x="103" y="60" width="4" height="40" fill="#F7EFDD"/><rect x="92" y="98" width="26" height="4" rx="2" fill="#F7EFDD"/></g>
+        </svg>
+        <p class="finale__sign js-son"></p>
+        <div class="finale__actions">
+          <button class="btn btn--gold" id="more-fireworks" type="button">Ещё салют!</button>
+          <button class="btn btn--ghost btn--light" id="restart" type="button">Посмотреть сначала</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>Сделано с любовью · 31 декабря 2026</p>
+    </footer>
+  </main>
+
+  <!-- ============ ПАТЕФОН И ЗВУК ============ -->
+  <div class="dock" hidden>
+    <button class="dock__btn gramophone" id="music-btn" type="button" aria-pressed="false">
+      <svg viewBox="0 0 64 64" aria-hidden="true" class="gramophone__svg">
+        <g class="record"><circle cx="32" cy="32" r="27" fill="#1A1816"/><circle cx="32" cy="32" r="21" fill="none" stroke="#3A3631" stroke-width="1"/><circle cx="32" cy="32" r="15" fill="none" stroke="#3A3631" stroke-width="1"/><circle cx="32" cy="32" r="8" fill="#C8322A"/><circle cx="32" cy="32" r="1.6" fill="#F2E6CC"/><path d="M14 22a21 21 0 0 1 10-9" stroke="#6A635A" stroke-width="1.4" fill="none"/></g>
+        <path class="tonearm" d="M56 6v18l-12 12" stroke="#D4A63A" stroke-width="3" fill="none" stroke-linecap="round"/>
+      </svg>
+      <span class="dock__label">Патефон</span>
+    </button>
+    <button class="dock__btn dock__btn--small" id="sfx-btn" type="button" aria-pressed="false" aria-label="Звуковые эффекты">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="sfx-waves" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><path class="sfx-x" d="M16 9l5 6m0-6-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+
+  <!-- ============ ПРОСМОТР ФОТО ============ -->
+  <dialog class="lightbox" id="lightbox" aria-label="Просмотр фотографии">
+    <figure class="lightbox__fig">
+      <div class="lightbox__img" id="lb-img"></div>
+      <figcaption class="lightbox__cap" id="lb-cap"></figcaption>
+    </figure>
+    <button class="lb-btn lb-btn--prev" id="lb-prev" type="button" aria-label="Предыдущее фото">‹</button>
+    <button class="lb-btn lb-btn--next" id="lb-next" type="button" aria-label="Следующее фото">›</button>
+    <button class="lb-btn lb-btn--close" id="lb-close" type="button" aria-label="Закрыть">×</button>
+  </dialog>
+
+  <script src="js/content.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
