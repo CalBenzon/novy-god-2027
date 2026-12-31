@@ -219,7 +219,7 @@ main { position: relative; }
 .tear-sheet { display: flex; flex-direction: column; align-items: flex-start; color: var(--red); filter: url(#rough); }
 .tear-sheet__month, .tear-sheet__wd { font: 700 clamp(1.2rem, 4.5vw, 1.9rem)/1 var(--f-poster); letter-spacing: .14em; text-transform: uppercase; }
 .tear-sheet__day { font: 700 clamp(7rem, 30vw, 13rem)/.86 var(--f-poster); letter-spacing: -.02em; margin: 6px 0 4px; }
-.poster__slogan { margin: 0; font: 700 clamp(2rem, 8.4vw, 3.6rem)/1 var(--f-poster); text-transform: uppercase; color: var(--red); letter-spacing: .01em; filter: url(#rough); }
+.poster__slogan { margin: 0; font: 700 clamp(2.6rem, 12vw, 4.4rem)/1 var(--f-poster); text-transform: uppercase; color: var(--red); letter-spacing: .01em; filter: url(#rough); }
 .poster__right { position: relative; aspect-ratio: 400 / 480; border-top: 3px solid var(--ink); background: var(--ink); overflow: hidden; }
 .poster__art { position: absolute; inset: 0; width: 100%; height: 100%; }
 .cover-star { transform-origin: 200px 52px; animation: star-glow 3s ease-in-out infinite; }
@@ -239,7 +239,7 @@ main { position: relative; }
   .poster__left { padding: 34px 32px; align-items: flex-start; text-align: left; justify-content: space-between; border-right: 3px solid var(--ink); }
   .poster__left .tear-sheet { align-items: flex-start; }
   .poster__right { border-top: 0; }
-  .poster__slogan { font-size: clamp(2rem, 3.5vw, 3.2rem); }
+  .poster__slogan { font-size: clamp(3rem, 5.4vw, 4.8rem); line-height: .95; white-space: nowrap; }
   .tear-sheet__day { font-size: clamp(8rem, 15vw, 14rem); }
 }
 
