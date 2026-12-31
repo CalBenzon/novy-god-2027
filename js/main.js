@@ -126,7 +126,7 @@
       const inner = el('div', 'sheet__inner'), front = el('div', 'sheet__face'), back = el('div', 'sheet__face sheet__back');
       front.append(el('span', 'sheet__month', MONTHS_N[m] + (s.final ? ' ' + s.y : '')), el('span', 'sheet__day', s.day), el('span', 'sheet__wd', WD[date.getDay()]));
       const ph = el('div', 'sheet__photo' + (s.photo ? '' : ' sheet__photo--empty'));
-      if (s.photo) { ph.style.backgroundImage = `url("${s.photo}")`; ph.setAttribute('role', 'img'); ph.setAttribute('aria-label', s.title); }
+      if (s.photo) { ph.style.backgroundImage = `url("${s.photo}")`; ph.style.backgroundPosition = s.pos || 'center 30%'; ph.setAttribute('role', 'img'); ph.setAttribute('aria-label', s.title); }
       front.append(ph, el('h3', 'sheet__title', s.title), el('p', 'sheet__text', s.text));
       const meta = el('div', 'sheet__meta');
       meta.append(el('span', '', `${doy}-й день года`), el('span', '', left ? `до Нового года ${left} ${plural(left, 'день', 'дня', 'дней')}` : 'завтра — Новый год!'));
@@ -229,7 +229,7 @@
     const grid = $('#album-grid'), lb = $('#lightbox'), lbImg = $('#lb-img'), lbCap = $('#lb-cap');
     let at = 0;
     C.photos.forEach((p, i) => {
-      const li = el('li', 'album__item reveal-fade'), b = el('button', 'photo'), im = el('span', 'photo__img');
+      const li = el('li', 'album__item reveal-fade' + (p.wide ? ' album__item--wide' : '')), b = el('button', 'photo'), im = el('span', 'photo__img');
       b.type = 'button'; b.setAttribute('aria-label', `Открыть фото: ${p.caption}, ${p.year}`);
       if (p.photo) im.style.backgroundImage = `url("${p.photo}")`; else { im.classList.add('photo__img--empty'); im.innerHTML = CAMERA; }
       b.append(im);
@@ -442,7 +442,7 @@
         if (n === 3) {
           let k = 0;
           const next = () => {
-            if (pics.length) showEl.style.backgroundImage = `url("${pics[k++ % pics.length]}")`;
+            if (pics.length) { showEl.style.backgroundImage = `url("${pics[k++ % pics.length]}")`; showEl.style.backgroundPosition = 'center 30%'; }
           };
           next(); showTimer = setInterval(next, 3200);
         }
