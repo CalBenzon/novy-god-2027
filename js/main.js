@@ -73,6 +73,28 @@
     }
     $('#open-sound').addEventListener('click', () => open(true));
     $('#open-quiet').addEventListener('click', () => open(false));
+
+    // Замок до полуночи (по Екатеринбургу). ?preview — открыть сразу.
+    const at = C.unlockAt ? Date.parse(C.unlockAt) : 0;
+    const preview = new URLSearchParams(location.search).has('preview');
+    if (!at || preview || Date.now() >= at) return;
+    const seal = $('#seal'), acts = $('.intro__actions'), hint = $('.intro__hint');
+    seal.hidden = false; acts.hidden = true; hint.hidden = true;
+    let touched = false;
+    const touch = () => { touched = true; S.unlock(); seal.classList.add('is-armed'); };
+    intro.addEventListener('pointerdown', touch, { once: true });
+    const pad = (n) => String(n).padStart(2, '0');
+    const H = $('.js-h', seal), M = $('.js-m', seal), Sx = $('.js-s', seal);
+    const tick = () => {
+      const left = Math.max(0, at - Date.now()), t = Math.ceil(left / 1000);
+      H.textContent = pad(Math.floor(t / 3600)); M.textContent = pad(Math.floor(t / 60) % 60); Sx.textContent = pad(t % 60);
+      seal.classList.toggle('is-close', t <= 60);
+      if (left > 0) return setTimeout(tick, (left % 1000) || 1000);
+      seal.classList.add('is-done'); $('.seal__label', seal).textContent = 'С Новым годом!';
+      if (touched) { S.setSfx(true); S.sfx.chime(); }
+      setTimeout(() => open(touched), 1800);
+    };
+    tick();
   }
 
   /* ================= Гирлянда-навигация ================= */
@@ -230,10 +252,10 @@
     let at = 0;
     C.photos.forEach((p, i) => {
       const li = el('li', 'album__item reveal-fade' + (p.wide ? ' album__item--wide' : '')), b = el('button', 'photo'), im = el('span', 'photo__img');
-      b.type = 'button'; b.setAttribute('aria-label', `Открыть фото: ${p.caption}, ${p.year}`);
+      b.type = 'button'; b.setAttribute('aria-label', 'Открыть фото: ' + [p.caption, p.year].filter(Boolean).join(', '));
       if (p.photo) im.style.backgroundImage = `url("${p.photo}")`; else { im.classList.add('photo__img--empty'); im.innerHTML = CAMERA; }
       b.append(im);
-      const cap = el('div', 'album__cap'); cap.append(el('span', 'album__year', p.year), el('span', 'album__text', p.caption));
+      const cap = el('div', 'album__cap'); if (p.year) cap.append(el('span', 'album__year', p.year)); cap.append(el('span', 'album__text', p.caption));
       li.append(b, cap); grid.append(li);
       li.style.transitionDelay = (i % 3) * 0.12 + 's';
       b.addEventListener('click', () => show(i));
@@ -244,7 +266,7 @@
       lbImg.className = 'lightbox__img' + (p.photo ? '' : ' photo__img--empty');
       lbImg.style.backgroundImage = p.photo ? `url("${p.photo}")` : '';
       lbImg.setAttribute('role', 'img'); lbImg.setAttribute('aria-label', p.caption);
-      lbCap.textContent = `${p.caption} · ${p.year}`;
+      lbCap.textContent = [p.caption, p.year].filter(Boolean).join(' · ');
       if (!lb.open) lb.showModal();
       S.sfx.paper();
     }

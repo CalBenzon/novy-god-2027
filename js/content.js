@@ -14,6 +14,12 @@ window.CONTENT = {
   city: "Сургут",                     // город на почтовом штемпеле
   year: 2027,
 
+  /* Конверт закрыт до этого момента (Екатеринбург / Сургут, UTC+5).
+     Чтобы посмотреть всё заранее, откройте сайт с ?preview в конце адреса:
+     https://calbenzon.github.io/novy-god-2027/?preview
+     Пустая строка "" — замка нет. */
+  unlockAt: "2027-01-01T00:00:00+05:00",
+
   /* ---------- Глава I. Отрывной календарь: наш 2026-й ----------
      Каждый листок — одно воспоминание года. Можно 3–12 листков.
      photo — путь к фото (можно оставить пустым ""), pos — какую часть фото показать ("center 30%"),
@@ -79,12 +85,12 @@ window.CONTENT = {
      wide: true — для горизонтальных фото (займёт две колонки).
      Пока здесь нет ни одного фото, глава альбома не показывается. */
   photos: [
-    { photo: "assets/photos/mama-piony.jpg",     year: "2026", caption: "Мама и пионы" },
-    { photo: "assets/photos/den-rozhdeniya.jpg", year: "2026", caption: "Мой день рождения — все вместе" },
-    { photo: "assets/photos/selfie.jpg",         year: "2026", caption: "Наше семейное селфи", wide: true },
-    { photo: "assets/photos/s-mamoy-1.jpg",      year: "2026", caption: "С мамой" },
-    { photo: "assets/photos/s-mamoy-2.jpg",      year: "2026", caption: "И ещё одна — на память" },
-    { photo: "assets/photos/vsya-semya.jpg",     year: "2026", caption: "Вся семья в сборе. И хвостатый тоже!", wide: true }
+    { photo: "assets/photos/mama-piony.jpg",     caption: "Мама и пионы" },
+    { photo: "assets/photos/den-rozhdeniya.jpg", caption: "Мой день рождения — все вместе" },
+    { photo: "assets/photos/selfie.jpg",         caption: "Наше семейное селфи", wide: true },
+    { photo: "assets/photos/s-mamoy-1.jpg",      caption: "С мамой" },
+    { photo: "assets/photos/s-mamoy-2.jpg",      caption: "И ещё одна — на память" },
+    { photo: "assets/photos/vsya-semya.jpg",     caption: "Вся семья в сборе. И хвостатый тоже!", wide: true }
   ],
 
   /* ---------- Глава IV. Плакат «Спасибо!» ---------- */
