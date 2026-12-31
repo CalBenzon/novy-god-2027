@@ -124,51 +124,39 @@
   }
 
   /* ================= Глава I: отрывной календарь ================= */
-  const MONTHS_G = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
-  const MONTHS_N = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
-  const WD = ['Воскресенье', 'Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота'];
-  const HOLIDAYS = ['0-1', '0-7', '1-23', '2-8', '4-1', '4-9', '5-12', '10-4', '11-31'];
-  const plural = (n, a, b, c) => { const m = n % 10, h = n % 100; return m === 1 && h !== 11 ? a : m >= 2 && m <= 4 && (h < 10 || h >= 20) ? b : c; };
 
   function calendar() {
     const stack = $('#cal-stack');
-    const items = C.calendar.map((s) => ({ ...s, y: C.year - 1 }));
-    items.push({ day: 1, month: 'января', y: C.year, title: 'С Новым годом!', text: 'Первый листок нового года. Пусть и остальные 364 будут такими же счастливыми!', fact: 'Самый важный факт: я вас люблю.', final: true });
+    const items = C.calendar.slice();
+    items.push({ to: 'С Новым годом!', text: 'Пусть он будет таким же тёплым, как вы сами. Люблю вас!', final: true });
     const sheets = items.map((s, i) => {
-      const m = Math.max(0, MONTHS_G.indexOf(String(s.month).toLowerCase()));
-      const date = new Date(s.y, m, s.day);
-      const doy = Math.round((date - new Date(s.y, 0, 1)) / 864e5) + 1;
-      const daysInYear = (new Date(s.y, 11, 31) - new Date(s.y, 0, 1)) / 864e5 + 1;
-      const left = daysInYear - doy;
-      const red = date.getDay() === 0 || HOLIDAYS.includes(`${m}-${s.day}`);
-      const sh = el('div', 'sheet' + (red ? ' sheet--red' : '') + (s.final ? ' sheet--final' : ''));
+      const sh = el('div', 'sheet' + (s.final ? ' sheet--final' : ''));
       sh.style.zIndex = items.length - i;
       sh.setAttribute('role', 'group');
-      sh.setAttribute('aria-label', `Листок ${s.day} ${MONTHS_G[m]} ${s.y}`);
-      const inner = el('div', 'sheet__inner'), front = el('div', 'sheet__face'), back = el('div', 'sheet__face sheet__back');
-      front.append(el('span', 'sheet__month', MONTHS_N[m] + (s.final ? ' ' + s.y : '')), el('span', 'sheet__day', s.day), el('span', 'sheet__wd', WD[date.getDay()]));
-      const ph = el('div', 'sheet__photo' + (s.photo ? '' : ' sheet__photo--empty'));
-      if (s.photo) { ph.style.backgroundImage = `url("${s.photo}")`; ph.style.backgroundPosition = s.pos || 'center 30%'; ph.setAttribute('role', 'img'); ph.setAttribute('aria-label', s.title); }
-      front.append(ph, el('h3', 'sheet__title', s.title), el('p', 'sheet__text', s.text));
-      const meta = el('div', 'sheet__meta');
-      meta.append(el('span', '', `${doy}-й день года`), el('span', '', left ? `до Нового года ${left} ${plural(left, 'день', 'дня', 'дней')}` : 'завтра — Новый год!'));
-      if (s.final) meta.lastChild.textContent = `впереди ${left} ${plural(left, 'день', 'дня', 'дней')}`;
-      front.append(meta);
-      back.append(el('span', 'sheet__back-kicker', 'На обороте'), el('p', 'sheet__fact', s.fact || ''));
-      inner.append(front, back); sh.append(inner); stack.append(sh);
+      sh.setAttribute('aria-label', `Листок ${i + 1} из ${items.length}`);
+      const inner = el('div', 'sheet__inner'), front = el('div', 'sheet__face');
+      if (s.photo) {
+        const ph = el('div', 'sheet__photo');
+        ph.style.backgroundImage = `url("${s.photo}")`; ph.style.backgroundPosition = s.pos || 'center 30%';
+        ph.setAttribute('role', 'img'); ph.setAttribute('aria-label', s.to || 'Фото');
+        front.append(ph);
+      } else {
+        front.append(el('span', 'sheet__big', String(C.year)));
+      }
+      front.append(el('span', 'sheet__to', s.to || ''), el('p', 'sheet__text', s.text));
+      inner.append(front); sh.append(inner); stack.append(sh);
       return sh;
     });
 
     let cur = 0;
-    const tearBtn = $('#cal-tear'), flipBtn = $('#cal-flip'), resetBtn = $('#cal-reset'), count = $('#cal-count');
+    const tearBtn = $('#cal-tear'), resetBtn = $('#cal-reset'), count = $('#cal-count');
     function update() {
       const last = cur >= sheets.length - 1;
       sheets.forEach((s, i) => { s.toggleAttribute('inert', i !== cur); s.setAttribute('aria-hidden', i !== cur); });
       stack.style.setProperty('--thick', Math.max(2, (sheets.length - cur) * 2) + 'px');
-      count.textContent = last ? 'Наступил 2027-й!' : `Листок ${cur + 1} из ${sheets.length - 1}`;
+      count.textContent = last ? '' : `Листок ${cur + 1} из ${sheets.length - 1}`;
       tearBtn.textContent = last ? 'Читать письмо' : 'Оторвать листок';
       resetBtn.hidden = cur === 0;
-      flipBtn.setAttribute('aria-pressed', 'false');
     }
     function tear(dir) {
       if (cur >= sheets.length - 1) { $('#letter').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); return; }
@@ -177,18 +165,13 @@
       s.style.setProperty('--tx', d * (60 + Math.random() * 80) + 'px');
       s.style.setProperty('--rot', d * (10 + Math.random() * 16) + 'deg');
       s.style.transform = '';
-      s.classList.remove('is-flipped');
       s.classList.add('is-torn');
       S.sfx.rip();
       cur++; update();
       if (cur === sheets.length - 1) { S.sfx.sparkle(); }
     }
     tearBtn.addEventListener('click', () => tear());
-    flipBtn.addEventListener('click', () => {
-      const s = sheets[cur]; const on = !s.classList.contains('is-flipped');
-      s.classList.toggle('is-flipped', on); flipBtn.setAttribute('aria-pressed', on); S.sfx.paper();
-    });
-    resetBtn.addEventListener('click', () => { sheets.forEach((s) => s.classList.remove('is-torn', 'is-flipped')); cur = 0; update(); S.sfx.paper(); });
+    resetBtn.addEventListener('click', () => { sheets.forEach((s) => s.classList.remove('is-torn')); cur = 0; update(); S.sfx.paper(); });
 
     // жест «смахнуть листок»
     let sx = 0, sy = 0, drag = false, target = null;
@@ -209,9 +192,9 @@
     };
     stack.addEventListener('pointerup', end); stack.addEventListener('pointercancel', end);
     function fit() {
-      stack.style.height = '0px';
+      stack.classList.add('is-measuring'); stack.style.height = '0px';
       const h = Math.max(...$$('.sheet__face', stack).map((f) => f.scrollHeight));
-      stack.style.height = Math.max(380, h) + 'px';
+      stack.classList.remove('is-measuring'); stack.style.height = Math.max(300, Math.ceil(h)) + 'px';
     }
     fit(); addEventListener('resize', fit); document.fonts && document.fonts.ready.then(fit);
     update();

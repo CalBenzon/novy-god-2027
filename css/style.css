@@ -257,14 +257,14 @@ main { position: relative; }
 }
 .calendar { display: flex; flex-direction: column; align-items: center; gap: 22px; }
 .calendar__board {
-  position: relative; width: min(370px, 88vw); padding: 46px 16px 18px;
+  position: relative; width: min(420px, 90vw); padding: 46px 16px 44px;
   background: linear-gradient(180deg, #8E1F1A, #6E1813); border-radius: 6px;
   box-shadow: 0 24px 40px rgba(60, 20, 10, .35), inset 0 0 0 3px #A93A30, inset 0 0 0 5px var(--gold);
 }
 .calendar__clip { position: absolute; top: 14px; left: 0; right: 0; display: flex; justify-content: center; gap: 120px; z-index: 6; }
 .calendar__clip i { width: 18px; height: 34px; border-radius: 9px; background: linear-gradient(90deg, #8D8A84, #E4E1D9 45%, #7B786F); box-shadow: 0 2px 3px rgba(0, 0, 0, .4); }
-.calendar__brand { position: absolute; bottom: 4px; left: 0; right: 0; text-align: center; font: 500 .7rem var(--f-poster); letter-spacing: .3em; color: var(--gold); text-transform: uppercase; }
-.calendar__stack { position: relative; height: 480px; perspective: 1400px; }
+.calendar__brand { position: absolute; bottom: 12px; left: 0; right: 0; text-align: center; font: 500 .7rem var(--f-poster); letter-spacing: .3em; color: var(--gold); text-transform: uppercase; }
+.calendar__stack { position: relative; height: 480px; }
 .calendar__stack::after { /* толщина оставшейся пачки */
   content: ''; position: absolute; left: 2px; right: 2px; bottom: calc(-1 * var(--thick, 6px)); height: var(--thick, 6px);
   background: repeating-linear-gradient(180deg, #FBF7EE 0 1px, #D9CDB4 1px 2px); border-radius: 0 0 3px 3px;
@@ -275,34 +275,26 @@ main { position: relative; }
   touch-action: pan-x; cursor: grab;
 }
 .sheet.is-torn { transform: translate(var(--tx, 40px), -115%) rotate(var(--rot, 14deg)); opacity: 0; pointer-events: none; }
-.sheet.is-flipped .sheet__inner { transform: rotateY(180deg); }
-.sheet__inner { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .8s var(--ease-out); }
+.sheet__inner { position: absolute; inset: 0; }
 .sheet__face {
-  position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  position: absolute; inset: 0;
   background: var(--snow) var(--grain); border-radius: 2px; box-shadow: 0 1px 0 #D9CDB4, 0 4px 10px rgba(0, 0, 0, .12);
-  display: flex; flex-direction: column; align-items: center; padding: 22px 20px 18px; text-align: center; overflow: hidden;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+  padding: 26px 20px 24px; text-align: center; overflow: hidden;
 }
+.calendar__stack.is-measuring .sheet__face { justify-content: flex-start; }
 .sheet__face::before { /* перфорация сверху */
-  content: ''; position: absolute; top: 8px; left: 10px; right: 10px; height: 2px;
+  content: ''; position: absolute; top: 9px; left: 10px; right: 10px; height: 2px;
   background: repeating-linear-gradient(90deg, #CFC3A8 0 4px, transparent 4px 8px);
 }
-.sheet__back { transform: rotateY(180deg); justify-content: center; gap: 14px; }
-.sheet__month { font: 700 1.15rem/1 var(--f-poster); letter-spacing: .22em; text-transform: uppercase; color: var(--ink); margin-top: 6px; }
-.sheet__day { font: 700 7.2rem/.9 var(--f-poster); color: var(--ink); margin: 4px 0 0; letter-spacing: -.03em; }
-.sheet--red .sheet__day, .sheet--red .sheet__month { color: var(--red); }
-.sheet__wd { font: 500 1rem/1 var(--f-poster); letter-spacing: .18em; text-transform: uppercase; color: var(--ink-soft); }
-.sheet__meta { margin-top: auto !important; display: flex; justify-content: space-between; width: 100%; margin-top: 10px; padding-top: 6px; border-top: 1px solid #D9CDB4; font: .72rem/1.2 var(--f-type); color: var(--ink-soft); }
-.sheet__photo { width: 100%; aspect-ratio: 16 / 10; margin: 12px 0 10px; background: #D9CDB4 center / cover no-repeat; border: 4px solid #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, .18); }
-.sheet__photo--empty { display: none; }
-.sheet__title { margin: 12px 0 6px; font: 700 1.35rem/1.15 var(--f-poster); text-transform: uppercase; letter-spacing: .03em; color: var(--red); }
-.sheet__text { margin: 0; font-size: 1rem; line-height: 1.5; color: var(--ink); text-wrap: pretty; }
-.sheet__back-kicker { font: 700 .85rem var(--f-poster); letter-spacing: .25em; text-transform: uppercase; color: var(--red); }
-.sheet__fact { margin: 0; font: italic 1.12rem/1.55 var(--f-body); color: var(--ink); }
+.sheet__photo { flex: none; width: 100%; aspect-ratio: 4 / 3; background: #D9CDB4 center / cover no-repeat; outline: 1px solid #E2D7BF; }
+.sheet__to { font: 700 .85rem/1 var(--f-poster); letter-spacing: .22em; text-transform: uppercase; color: var(--red); }
+.sheet__text { margin: 0; max-width: 30ch; font: 400 1.1rem/1.5 var(--f-body); color: var(--ink); text-wrap: balance; }
+.sheet__big { font: 700 clamp(5rem, 22vw, 7rem)/.9 var(--f-poster); color: var(--red); letter-spacing: -.02em; }
 .sheet--final .sheet__face { background-color: #FFF8E8; }
-.sheet--final .sheet__day { color: var(--red); }
-.sheet--final .sheet__title { font-size: 1.7rem; }
+.sheet--final .sheet__text { font-size: 1.25rem; }
 .calendar__controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 12px; }
-.calendar__count { width: 100%; margin: 0; text-align: center; font: .9rem var(--f-type); color: var(--ink-soft); }
+.calendar__count { width: 100%; margin: 0; text-align: center; font: 500 .78rem/1 var(--f-poster); letter-spacing: .18em; text-transform: uppercase; color: var(--ink-soft); }
 
 /* ================================================================
    ГЛАВА II — ПИСЬМО
@@ -318,7 +310,7 @@ main { position: relative; }
 .letter__holes { position: absolute; left: clamp(8px, 2vw, 18px); top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: space-around; }
 .letter__holes i { width: 12px; height: 12px; border-radius: 50%; background: var(--night); box-shadow: inset 0 2px 2px rgba(0, 0, 0, .5); }
 .letter__title { margin: 0 0 18px; font: italic 700 clamp(1.5rem, 4.8vw, 2.1rem)/1.2 var(--f-body); color: var(--red); }
-.letter__typed { display: grid; font: 400 clamp(.98rem, 2.6vw, 1.08rem)/1.75 var(--f-type); white-space: pre-wrap; color: #2A2622; text-shadow: 0 0 .6px rgba(42, 38, 34, .6); }
+.letter__typed { display: grid; font: 400 clamp(1.05rem, 2.8vw, 1.18rem)/1.7 var(--f-body); white-space: pre-wrap; color: #2A2622; text-shadow: 0 0 .6px rgba(42, 38, 34, .6); }
 .letter__ghost, .letter__live { grid-area: 1 / 1; }
 .letter__ghost { visibility: hidden; }
 .caret { display: inline-block; width: .55em; height: 1.1em; margin-left: 1px; vertical-align: -.18em; background: var(--ink); animation: caret .9s steps(1) infinite; }
@@ -326,7 +318,7 @@ main { position: relative; }
 .letter__ghost { visibility: hidden; }
 .caret { display: none; }
 @keyframes caret { 50% { opacity: 0; } }
-.letter__sign { margin-top: 22px; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; font: 400 1.05rem var(--f-type); opacity: 0; transform: translateY(10px); transition: opacity .8s .2s, transform .8s .2s; }
+.letter__sign { margin-top: 22px; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; font: 400 1.05rem var(--f-body); opacity: 0; transform: translateY(10px); transition: opacity .8s .2s, transform .8s .2s; }
 .letter__name { font: 400 clamp(1.8rem, 6vw, 2.5rem)/1 var(--f-hand); color: #1E3A8A; transform: rotate(-4deg); }
 .letter.is-done .letter__sign { opacity: 1; transform: none; }
 .rubber-stamp {
@@ -573,7 +565,7 @@ main { position: relative; }
 .finale__sign { margin: 18px 0 0; font: 400 clamp(1.8rem, 5.4vw, 2.4rem) var(--f-hand); color: #CFE0FF; }
 .finale__actions { margin-top: 28px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
 
-.footer { position: relative; z-index: 3; padding: 26px 16px 110px; text-align: center; background: #120D0B; color: rgba(241, 233, 214, .55); font: .9rem var(--f-type); }
+.footer { position: relative; z-index: 3; padding: 26px 16px 110px; text-align: center; background: #120D0B; color: rgba(241, 233, 214, .55); font: 500 .8rem/1.4 var(--f-poster); letter-spacing: .16em; text-transform: uppercase; }
 .footer p { margin: 0; }
 
 /* ================================================================
