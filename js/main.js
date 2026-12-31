@@ -225,6 +225,7 @@
   /* ================= Глава III: альбом ================= */
   const CAMERA = '<svg viewBox="0 0 64 48" aria-hidden="true"><rect x="4" y="12" width="56" height="32" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M20 12l5-7h14l5 7" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="32" cy="28" r="10" fill="none" stroke="currentColor" stroke-width="3"/></svg>';
   function album() {
+    if (!$('#album-grid')) return;
     const grid = $('#album-grid'), lb = $('#lightbox'), lbImg = $('#lb-img'), lbCap = $('#lb-cap');
     let at = 0;
     C.photos.forEach((p, i) => {
@@ -410,6 +411,14 @@
     }
     const showEl = $('#tv-show');
     const pics = C.photos.filter((p) => p.photo).map((p) => p.photo);
+    if (!pics.length) { // без фото — ночной город со снегом
+      const sv = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      sv.setAttribute('viewBox', '0 0 320 240'); sv.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+      sv.style.cssText = 'width:100%;height:100%';
+      A.node('rect', { width: 320, height: 240, fill: '#1C2F4A' }, sv);
+      A.city(A.node('g', {}, sv), { width: 320, ground: 240, minH: 70, maxH: 170, fill: '#2A4060', roofSnow: '#E8F0F7', litColor: '#F2C14E', darkColor: '#1E3150', lit: 0.5, seed: 44 });
+      showEl.append(sv);
+    }
 
     function noise(ms) {
       stat.classList.add('is-on'); S.sfx.static(ms / 1000);
@@ -434,7 +443,6 @@
           let k = 0;
           const next = () => {
             if (pics.length) showEl.style.backgroundImage = `url("${pics[k++ % pics.length]}")`;
-            else { showEl.style.backgroundImage = ''; showEl.textContent = ''; }
           };
           next(); showTimer = setInterval(next, 3200);
         }
@@ -560,6 +568,10 @@
   }
 
   /* ================= Запуск ================= */
+  const albumSec = $('#album'); // нет ни одного фото — альбом не показываем
+  if (!C.photos.some((p) => p.photo)) albumSec.parentNode.removeChild(albumSec);
+  const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
+  $$('.chapter .chapter__num').forEach((n, i) => (n.textContent = 'Глава ' + ROMAN[i]));
   fillTexts(); drawArt(); intro(); garland(); calendar(); letter(); album(); thanks(); tree(); tv(); snow(); dock(); reveals();
   window.Fireworks = Fireworks;
 })();
